@@ -271,7 +271,7 @@ def render_message(message: Dict[str, Any]):
                 with cols[i]:
                     if st.button(suggestion, key=f"suggestion_{message.get('id', i)}_{i}"):
                         send_message(suggestion)
-                        st.experimental_rerun()
+                        st.rerun()
     
     elif message_type == 'system':
         st.markdown(
@@ -346,7 +346,7 @@ def render_login_page():
                             "last_name": "User"
                         }
                         st.success("Login successful!")
-                        st.experimental_rerun()
+                        st.rerun()
                     else:
                         st.error("Invalid credentials. Try 'demo@example.com' or 'admin'")
                 else:
@@ -361,7 +361,7 @@ def render_login_page():
                     "last_name": "Customer"
                 }
                 st.success("Demo mode activated!")
-                st.experimental_rerun()
+                st.rerun()
         
         st.markdown("---")
         st.info("**Demo Credentials:**\n- Username: demo@example.com\n- Username: admin (for admin features)\n- Username: agent (for agent features)\n- Or click Demo Mode for quick access")
@@ -425,7 +425,7 @@ def render_sidebar():
                 st.session_state.user_authenticated = False
                 st.session_state.current_user = None
                 st.session_state.messages = []
-                st.experimental_rerun()
+                st.rerun()
             
             return selected_page
     
@@ -475,7 +475,7 @@ def render_chat_page():
         with col:
             if st.button(msg, key=f"quick_{i}"):
                 send_message(msg)
-                st.experimental_rerun()
+                st.rerun()
     
     # Text input
     st.markdown("### ✍️ Type your message")
@@ -497,11 +497,11 @@ def render_chat_page():
         
         if send_clicked and user_input:
             send_message(user_input)
-            st.experimental_rerun()
+            st.rerun()
         
         if clear_clicked:
             st.session_state.messages = []
-            st.experimental_rerun()
+            st.rerun()
 
 
 def render_tickets_page():
@@ -529,7 +529,7 @@ def render_tickets_page():
                     }
                     st.session_state.tickets.append(ticket)
                     st.success("Ticket created successfully!")
-                    st.experimental_rerun()
+                    st.rerun()
                 else:
                     st.error("Please fill in all required fields")
     
